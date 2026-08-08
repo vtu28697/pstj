@@ -1,0 +1,53 @@
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int N = sc.nextInt();
+        HashMap<String, double[]> map = new HashMap<>();
+
+        for (int i = 0; i < N; i++) {
+            String sensor = sc.next();
+            double temperature = sc.nextDouble();
+            if (temperature > 50) {
+                if (!map.containsKey(sensor)) {
+                    map.put(sensor, new double[]{0, 0});
+                }
+
+                map.get(sensor)[0] += temperature; 
+                map.get(sensor)[1]++;              
+            }
+        }
+        ArrayList<Sensor> sensors = new ArrayList<>();
+
+        for (Map.Entry<String, double[]> entry : map.entrySet()) {
+            String sensorId = entry.getKey();
+            double sum = entry.getValue()[0];
+            double count = entry.getValue()[1];
+
+            double average = sum / count;
+
+            sensors.add(new Sensor(sensorId, average));
+        }
+
+        // 4. Sort by average temperature descending
+        sensors.sort((a, b) -> Double.compare(b.average, a.average));
+
+        for (Sensor sensor : sensors) {
+            System.out.printf("%s %.1f%n", sensor.id, sensor.average);
+        }
+
+        sc.close();
+    }
+
+    static class Sensor {
+        String id;
+        double average;
+
+        Sensor(String id, double average) {
+            this.id = id;
+            this.average = average;
+        }
+    }
+}
